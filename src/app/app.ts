@@ -54,7 +54,7 @@ export class Produto {
   set Preco(value: number) {
     if (value < 0) {
       throw new Error('O preço do produto não pode ser negativo.');
-    } else if (typeof value !== 'number' || isNaN(value)) {
+    } else if (typeof value === 'string' || isNaN(value)) {
       throw new Error('O preço do produto deve ser um número válido.');
     }
     this.preco = value;
@@ -92,7 +92,7 @@ export class Produto {
   set Quantidade(value: number) {
     if (value < 0) {
       throw new Error('A quantidade não pode ser negativa.');
-    } else if (typeof value !== 'number' || isNaN(value)) {
+    } else if (typeof value === 'string' || isNaN(value)) {
       throw new Error('A quantidade deve ser um número válido.');
     } else {
       this.quantidade = value;
@@ -124,9 +124,13 @@ export class App {
 
   usuario = '';
   senha = '';
-  //  o token começa com o valor salvo no localStorage (sobrevive ao F5).
+
+  //  valor salvo no localStorage.
+
   token = signal(lerTokenSalvo());
+
   //  mostra só o começo do token na tela.
+
   tokenCurto = computed(() => {
     const t = this.token();
     return t.length > 24 ? `${t.substring(0, 24)}...` : t;
@@ -142,6 +146,7 @@ export class App {
   quantidade = 0;
 
   // se já havia token salvo, carrega a lista direto.
+
   constructor() {
     if (this.token()) {
       this.carregarProdutos();
@@ -149,6 +154,7 @@ export class App {
   }
 
   //  guarda o token no signal e no localStorage.
+
   private guardarToken(valor: string) {
     this.token.set(valor);
     try {

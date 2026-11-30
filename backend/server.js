@@ -1,4 +1,5 @@
 // Importa o Express para criar o servidor e as rotas HTTP.
+
 const express = require('express');
 const app = express();
 
@@ -10,15 +11,18 @@ const jwt = require('jsonwebtoken');
 const JWT_SECRET = process.env.JWT_SECRET || 'segredo_estoque_jwt';
 
 // Permite ler o corpo das requisições em formato JSON (`req.body`).
+
 app.use(express.json());
 
 // Usuário pré-cadastrado em memória para testar o login.
+
 const usuarioValido = {
   usuario: 'admin',
   senhaHash: bcrypt.hashSync('123', 10),
 };
 
 // Produtos pré-cadastrados em memória.
+
 let produtos = [
   {
     id: 1,
@@ -33,23 +37,30 @@ let proximoId = 2;
 
 // Confere os dados de um produto. Devolve uma mensagem de erro, ou null se estiver tudo certo.
 // Se `parcial` for true (PUT), só confere os campos que foram enviados.
+
 function validarProduto(dados, parcial = false) {
   const { nome, preco, categoria, fornecedor, quantidade } = dados;
 
-  const textoOk = (v) => typeof v === 'string' && v.trim() !== '';
+  // Texto: precisa ser string, não pode ser vazio e não pode ser só número.
+  const textoOk = (v) => typeof v === 'string' && v.trim() !== '' && isNaN(Number(v));
+
+  // Nome: texto com 2 a 50 caracteres.
+  const nomeOk = (v) => textoOk(v) && v.trim().length >= 2 && v.length <= 50;
+
+  // Número: precisa ser number válido e maior ou igual a 0.
   const numeroOk = (v) => typeof v === 'number' && !isNaN(v) && v >= 0;
 
-  if ((!parcial || nome !== undefined) && !textoOk(nome)) {
-    return 'Nome é obrigatório.';
+  if ((!parcial || nome !== undefined) && !nomeOk(nome)) {
+    return 'Nome obrigatório, com 2 a 50 letras, e não pode ser só número.';
   }
   if ((!parcial || preco !== undefined) && !numeroOk(preco)) {
     return 'Preço deve ser um número maior ou igual a 0.';
   }
   if ((!parcial || categoria !== undefined) && !textoOk(categoria)) {
-    return 'Categoria é obrigatória.';
+    return 'Categoria obrigatória, e não pode ser só número.';
   }
   if ((!parcial || fornecedor !== undefined) && !textoOk(fornecedor)) {
-    return 'Fornecedor é obrigatório.';
+    return 'Fornecedor obrigatório, e não pode ser só número.';
   }
   if ((!parcial || quantidade !== undefined) && !numeroOk(quantidade)) {
     return 'Quantidade deve ser um número maior ou igual a 0.';
@@ -58,6 +69,7 @@ function validarProduto(dados, parcial = false) {
 }
 
 // Rota de login: confere usuário e senha e devolve um token.
+
 app.post('/login', (req, res) => {
   const { usuario, senha } = req.body || {};
 
