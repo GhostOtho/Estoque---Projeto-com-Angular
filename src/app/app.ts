@@ -103,8 +103,7 @@ export class Produto {
     return this.preco * this.quantidade;
   }
 }
-
-// NOVO: lê o token salvo no navegador (se existir).
+// lê o token salvo no navegador (se existir).
 function lerTokenSalvo(): string {
   try {
     return localStorage.getItem('token') ?? '';
@@ -125,9 +124,9 @@ export class App {
 
   usuario = '';
   senha = '';
-  // ALTERADO: o token começa com o valor salvo no localStorage (sobrevive ao F5).
+  //  o token começa com o valor salvo no localStorage (sobrevive ao F5).
   token = signal(lerTokenSalvo());
-  // NOVO: mostra só o começo do token na tela.
+  //  mostra só o começo do token na tela.
   tokenCurto = computed(() => {
     const t = this.token();
     return t.length > 24 ? `${t.substring(0, 24)}...` : t;
@@ -142,14 +141,14 @@ export class App {
   fornecedor = '';
   quantidade = 0;
 
-  // NOVO: se já havia token salvo, carrega a lista direto.
+  // se já havia token salvo, carrega a lista direto.
   constructor() {
     if (this.token()) {
       this.carregarProdutos();
     }
   }
 
-  // NOVO: guarda o token no signal e no localStorage.
+  //  guarda o token no signal e no localStorage.
   private guardarToken(valor: string) {
     this.token.set(valor);
     try {
@@ -180,7 +179,7 @@ export class App {
         return;
       }
 
-      // ALTERADO: era this.token.set(dados.token)
+      // verifica se há token
       this.guardarToken(dados.token);
       await this.carregarProdutos();
     } catch {
@@ -189,13 +188,12 @@ export class App {
   }
 
   sair() {
-    // ALTERADO: era this.token.set('')
     this.guardarToken('');
     this.produtos.set([]);
     this.mensagemErro.set('');
   }
 
-  // NOVO: demonstração do 401. Tenta listar produtos SEM enviar token.
+  // demonstração do 401. Tenta listar produtos SEM enviar token.
   async testarSemToken() {
     this.mensagemErro.set('');
 

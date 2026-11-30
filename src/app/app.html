@@ -28,8 +28,8 @@
           </form>
  
           <div class="acao-401">
-            <!-- ALTERADO: chama testarSemToken() e o texto ficou mais curto -->
-            <button type="button" (click)="testarSemToken()">Testar acesso sem login (401)</button>
+            <!-- chama testarSemToken() e o texto ficou mais curto -->
+            <button type="button" (click)="testarSemToken()">Testar acesso sem login </button>
           </div>
         </section>
  
@@ -44,7 +44,7 @@
       <!-- Tela do CRUD (aparece após login válido) -->
       <section class="caixa-crud">
         <div class="barra-sessao">
-          <!-- ALTERADO: mostra tokenCurto() em vez do token inteiro -->
+          <!-- mostra tokenCurto() em vez do token inteiro -->
           <span>Token ativo: {{ tokenCurto() }}</span>
           <button type="button" (click)="sair()">Sair</button>
         </div>
