@@ -1,76 +1,107 @@
-<main>
-  <h1>Gestão de Estoque</h1>
-
-  @if (mensagemErro()) {
-    <p class="erro">{{ mensagemErro() }}</p>
-  }
-
-  <!-- Tela de Login (aparece quando não há token) -->
-  @if (!token()) {
-    <section>
-      <h2>Login</h2>
-      <form (ngSubmit)="fazerLogin()">
-        <input type="text" placeholder="Usuário" [(ngModel)]="usuario" name="usuario" required />
-        <input type="password" placeholder="Senha" [(ngModel)]="senha" name="senha" required />
-        <button type="submit">Entrar</button>
-      </form>
-
-      <!-- Botão para demonstrar o erro 401 sem token -->
-      <button type="button" (click)="carregarProdutos()">Testar acesso sem token (401)</button>
-    </section>
-  } @else {
-    <!-- Tela do CRUD (aparece após login válido) -->
-    <section>
-      <div>
-        <span>Token ativo: {{ token() }}</span>
-        <button type="button" (click)="sair()">Sair</button>
+<div class="pagina-inteira">
+  <div class="barra-extrema barra-topo"></div>
+ 
+  <main class="palco-principal">
+    <header class="topo-titulo">
+      <h1>Gestão de Estoque de Produtos Diversos</h1>
+      <p class="subtitulo">Olá funcionário, seja bem-vindo</p>
+    </header>
+ 
+    @if (mensagemErro()) {
+      <p class="erro">{{ mensagemErro() }}</p>
+    }
+ 
+    <!-- Tela de Login (aparece quando não há token) -->
+    @if (!token()) {
+      <div class="area-login-externa">
+        <section class="caixa-login">
+          <h2 class="titulo-login">Login</h2>
+          <p class="frase-efeito">Organização que impulsiona resultados: controle cada item com precisão.</p>
+ 
+          <form class="form-login-atacadao" (ngSubmit)="fazerLogin()">
+            <input type="text" placeholder="Usuário" [(ngModel)]="usuario" name="usuario" required />
+            <input type="password" placeholder="Senha" [(ngModel)]="senha" name="senha" required />
+ 
+            <hr class="divisor-login" />
+ 
+            <button type="submit" class="btn-entrar">Entrar</button>
+          </form>
+ 
+          <div class="acao-401">
+            <!-- ALTERADO: chama testarSemToken() e o texto ficou mais curto -->
+            <button type="button" (click)="testarSemToken()">Testar acesso sem login (401)</button>
+          </div>
+        </section>
+ 
+        <aside class="imagem-destaque-lateral">
+          <img
+            src="https://asf-cloudinary-backup.s3.us-east-1.amazonaws.com/res/decosites/image/upload/ywtpshtz6j1vhsmhs60t/1561264383.jpg"
+            alt="Imagem ilustrativa da gestão de estoque"
+          />
+        </aside>
       </div>
-
-      <h2>{{ idEditando !== null ? 'Editar Produto' : 'Novo Produto' }}</h2>
-      <form (ngSubmit)="salvarProduto()">
-        <input type="text" placeholder="Nome" [(ngModel)]="nome" name="nome" required />
-        <input type="number" placeholder="Preço" [(ngModel)]="preco" name="preco" required />
-        <input type="text" placeholder="Categoria" [(ngModel)]="categoria" name="categoria" required />
-        <input type="text" placeholder="Fornecedor" [(ngModel)]="fornecedor" name="fornecedor" required />
-        <input type="number" placeholder="Quantidade" [(ngModel)]="quantidade" name="quantidade" required />
-        <button type="submit">{{ idEditando !== null ? 'Atualizar' : 'Cadastrar' }}</button>
-        @if (idEditando !== null) {
-          <button type="button" (click)="limparFormulario()">Cancelar</button>
-        }
-      </form>
-
-      <h2>Produtos em Estoque</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>Preço</th>
-            <th>Categoria</th>
-            <th>Fornecedor</th>
-            <th>Quantidade</th>
-            <th>Faturamento</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (produto of produtos(); track produto.Id) {
-            <tr>
-              <td>{{ produto.Id }}</td>
-              <td>{{ produto.Nome }}</td>
-              <td>R$ {{ produto.Preco }}</td>
-              <td>{{ produto.Categoria }}</td>
-              <td>{{ produto.Fornecedor }}</td>
-              <td>{{ produto.Quantidade }}</td>
-              <td>R$ {{ produto.faturamento() }}</td>
-              <td>
-                <button type="button" (click)="editarProduto(produto)">Editar</button>
-                <button type="button" (click)="excluirProduto(produto.Id)">Excluir</button>
-              </td>
-            </tr>
+    } @else {
+      <!-- Tela do CRUD (aparece após login válido) -->
+      <section class="caixa-crud">
+        <div class="barra-sessao">
+          <!-- ALTERADO: mostra tokenCurto() em vez do token inteiro -->
+          <span>Token ativo: {{ tokenCurto() }}</span>
+          <button type="button" (click)="sair()">Sair</button>
+        </div>
+ 
+        <h2>{{ idEditando !== null ? 'Editar Produto' : 'Novo Produto' }}</h2>
+        <form (ngSubmit)="salvarProduto()">
+          <input type="text" placeholder="Nome" [(ngModel)]="nome" name="nome" required />
+          <input type="number" placeholder="Preço" [(ngModel)]="preco" name="preco" required />
+          <input type="text" placeholder="Categoria" [(ngModel)]="categoria" name="categoria" required />
+          <input type="text" placeholder="Fornecedor" [(ngModel)]="fornecedor" name="fornecedor" required />
+          <input type="number" placeholder="Quantidade" [(ngModel)]="quantidade" name="quantidade" required />
+          <button type="submit">{{ idEditando !== null ? 'Atualizar' : 'Cadastrar' }}</button>
+          @if (idEditando !== null) {
+            <button type="button" (click)="limparFormulario()">Cancelar</button>
           }
-        </tbody>
-      </table>
-    </section>
-  }
-</main>
+        </form>
+ 
+        <h2>Produtos em Estoque</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>Preço</th>
+              <th>Categoria</th>
+              <th>Fornecedor</th>
+              <th>Quantidade</th>
+              <th>Faturamento</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (produto of produtos(); track produto.Id) {
+              <tr>
+                <td>{{ produto.Id }}</td>
+                <td>{{ produto.Nome }}</td>
+                <td>R$ {{ produto.Preco }}</td>
+                <td>{{ produto.Categoria }}</td>
+                <td>{{ produto.Fornecedor }}</td>
+                <td>{{ produto.Quantidade }}</td>
+                <td>R$ {{ produto.faturamento() }}</td>
+                <td>
+                  <button type="button" (click)="editarProduto(produto)">Editar</button>
+                  <button type="button" (click)="excluirProduto(produto.Id)">Excluir</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    }
+  </main>
+ 
+  <footer class="barra-extrema barra-base">
+    <span class="texto-copyright">
+      &copy; Daniel Otho, Matheus Henrique e Raphael Wilkenn
+    </span>
+  </footer>
+</div>
+ 

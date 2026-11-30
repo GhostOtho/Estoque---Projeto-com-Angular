@@ -1,19 +1,218 @@
-main {
-  max-width: 960px;
-  margin: 32px auto;
-  padding: 24px;
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Hierarquia de tons:
+- Barras extremas (topo/base): #cbd5e1 (mais escuras)
+- Fundo da página: #e2e8f0 (meio-termo)
+- Caixa de login: #f8fafc (mais clara que o fundo)
+*/
+.pagina-inteira {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   font-family: system-ui, -apple-system, sans-serif;
   color: #1f2937;
+  background-color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.barra-extrema {
+  width: 100%;
+  background-color: #cbd5e1;
+  border-color: #94a3b8;
+}
+
+.barra-topo {
+  height: 34px;
+  border-bottom: 1px solid #254470;
+}
+
+.barra-base {
+  min-height: 44px;
+  border-top: 1px solid #254470;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+}
+
+.texto-copyright {
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.palco-principal {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 32px 36px;
+}
+
+.topo-titulo {
+  margin-bottom: 24px;
+}
+
+.subtitulo {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 1.05rem;
+}
+
+.incentivo {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: smaller;
 }
 
 h1 {
-  margin-bottom: 16px;
-  color: #111827;
+  margin: 0;
+  font-size: 2.15rem;
+  letter-spacing: -0.02em;
+  color: #0f172a;
 }
 
 h2 {
-  margin: 24px 0 12px;
-  font-size: 1.2rem;
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.titulo-login {
+  position: relative;
+  top: -50px;
+  margin: 0 0 6px;
+}
+
+.frase-efeito {
+  margin: 0px 0px 16px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: #475569;
+}
+
+/* Login maior e mais claro sobre o fundo, com imagem grande fora da caixa à direita */
+.area-login-externa {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+  width: 100%;
+  margin-top: 42px;
+}
+
+.caixa-login {
+  flex: 0 0 440px;
+  background-color: #f8fafc;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.form-login-atacadao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.form-login-atacadao input {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.divisor-login {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 6px 0 2px;
+}
+
+.btn-entrar {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 1rem;
+}
+
+.acao-401 {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Imagem grande fora da caixa de login, alinhando o limite direito */
+.imagem-destaque-lateral {
+  flex: 1;
+  min-width: 0;
+  min-height: 440px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #94a3b8;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  background-color: #cbd5e1;
+}
+
+.imagem-destaque-lateral img {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  max-height: 540px;
+  object-fit: cover;
+  display: block;
+}
+
+.caixa-crud {
+  background-color: #f8fafc;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.barra-sessao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #cbd5e1;
+  word-break: break-all;
+}
+
+@media (max-width: 980px) {
+  .area-login-externa {
+    flex-direction: column;
+  }
+
+  .caixa-login {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .imagem-destaque-lateral {
+    min-height: 280px;
+  }
+
+  .imagem-destaque-lateral img {
+    min-height: 280px;
+    max-height: 360px;
+  }
 }
 
 .erro {
@@ -43,7 +242,7 @@ button {
   padding: 8px 14px;
   border: none;
   border-radius: 6px;
-  background-color: #2563eb;
+  background-color: #6682bd;
   color: #ffffff;
   font-weight: 500;
   cursor: pointer;

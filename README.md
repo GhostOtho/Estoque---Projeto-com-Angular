@@ -1,59 +1,80 @@
-# GestaoEstoque
+Gestão de Estoque
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicação web de cadastro de produtos (CRUD) com login por token JWT.
 
-## Development server
+Frontend: Angular
+Backend: Node.js + Express
+Tema: Gestão de estoque
+Integrantes: Daniel Otho, Matheus Henrique e Raphael Wilkenn
+Requisitos
+Node.js 18 ou superior
+npm
+Como rodar
+1. Backend (porta 3000)
+bash
+cd backend
+npm install
+npm start
 
-To start a local development server, run:
+Deve aparecer: Servidor rodando em http://localhost:3000
 
-```bash
-ng serve
-```
+2. Frontend (porta 4200)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Em outro terminal:
 
-## Code scaffolding
+bash
+cd frontend
+npm install
+npm start
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Abra http://localhost:4200
 
-```bash
-ng generate component component-name
-```
+Login de teste
+Usuário	Senha
+admin	123
+Rotas da API
+Método	Rota	O que faz	Token?
+POST	/login	Devolve o token	Não
+GET	/produtos	Lista produtos	Sim
+POST	/produtos	Cadastra produto	Sim
+PUT	/produtos/:id	Atualiza produto	Sim
+DELETE	/produtos/:id	Remove produto	Sim
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Sem token (ou com token inválido), as rotas de /produtos respondem 401.
 
-```bash
-ng generate --help
-```
+Como funciona o token
+O frontend envia usuário e senha em POST /login.
+O servidor confere a senha (guardada como hash com bcrypt) e devolve um token JWT válido por 1 hora.
+O frontend guarda o token em um signal e no localStorage.
+Em cada pedido, envia o header Authorization: Bearer <token>.
+O middleware autenticarToken confere o token. Se faltar ou for inválido, responde 401.
+Classe Produto
 
-## Building
+Propriedades: id, nome, preco, categoria, fornecedor, quantidade. Tem construtor, getters, setters com validação e o método faturamento() (preço x quantidade).
 
-To build the project run:
+Testes
 
-```bash
-ng build
-```
+Backend (integração da API):
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+bash
+cd backend
+npm test
 
-## Running unit tests
+Frontend (unitários da classe Produto e do componente):
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+bash
+cd frontend
+npm test
+Testar o 401 com curl
+bash
+curl -i http://localhost:3000/produtos
 
-```bash
-ng test
-```
+Resposta esperada: 401 com {"erro":"Token obrigatório."}
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Observações
+Os dados ficam em memória. Ao reiniciar o servidor, voltam ao estado inicial.
+Testado nos navegadores: (preencher: Chrome, Firefox, Edge).
+O que melhoraríamos
+Usar banco de dados.
+Criar rotas no Angular (/login e /produtos) com guard.
+Guardar o token em cookie HttpOnly.

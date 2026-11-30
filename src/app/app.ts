@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 export class Produto {
@@ -104,6 +104,15 @@ export class Produto {
   }
 }
 
+// NOVO: lê o token salvo no navegador (se existir).
+function lerTokenSalvo(): string {
+  try {
+    return localStorage.getItem('token') ?? '';
+  } catch {
+    return '';
+  }
+}
+
 @Component({
   imports: [FormsModule],
   selector: 'app-root',
@@ -116,7 +125,13 @@ export class App {
 
   usuario = '';
   senha = '';
-  token = signal('');
+  // ALTERADO: o token começa com o valor salvo no localStorage (sobrevive ao F5).
+  token = signal(lerTokenSalvo());
+  // NOVO: mostra só o começo do token na tela.
+  tokenCurto = computed(() => {
+    const t = this.token();
+    return t.length > 24 ? `${t.substring(0, 24)}...` : t;
+  });
   produtos = signal<Produto[]>([]);
   mensagemErro = signal('');
 
@@ -126,6 +141,27 @@ export class App {
   categoria = '';
   fornecedor = '';
   quantidade = 0;
+
+  // NOVO: se já havia token salvo, carrega a lista direto.
+  constructor() {
+    if (this.token()) {
+      this.carregarProdutos();
+    }
+  }
+
+  // NOVO: guarda o token no signal e no localStorage.
+  private guardarToken(valor: string) {
+    this.token.set(valor);
+    try {
+      if (valor) {
+        localStorage.setItem('token', valor);
+      } else {
+        localStorage.removeItem('token');
+      }
+    } catch {
+      // se o navegador bloquear o localStorage, o token fica só na memória
+    }
+  }
 
   async fazerLogin() {
     this.mensagemErro.set('');
@@ -144,7 +180,8 @@ export class App {
         return;
       }
 
-      this.token.set(dados.token);
+      // ALTERADO: era this.token.set(dados.token)
+      this.guardarToken(dados.token);
       await this.carregarProdutos();
     } catch {
       this.mensagemErro.set('Erro ao conectar no servidor. Verifique se o backend (porta 3000) está rodando.');
@@ -152,9 +189,23 @@ export class App {
   }
 
   sair() {
-    this.token.set('');
+    // ALTERADO: era this.token.set('')
+    this.guardarToken('');
     this.produtos.set([]);
     this.mensagemErro.set('');
+  }
+
+  // NOVO: demonstração do 401. Tenta listar produtos SEM enviar token.
+  async testarSemToken() {
+    this.mensagemErro.set('');
+
+    try {
+      const resposta = await fetch(`${this.apiUrl}/produtos`);
+      const dados = await resposta.json();
+      this.mensagemErro.set(`${resposta.status} - ${dados.erro || 'Acesso permitido'}`);
+    } catch {
+      this.mensagemErro.set('Erro ao conectar no servidor. Verifique se o backend (porta 3000) está rodando.');
+    }
   }
 
   async carregarProdutos() {
@@ -168,6 +219,12 @@ export class App {
       const dados = await resposta.json();
 
       if (!resposta.ok) {
+        // NOVO: token expirado ou inválido volta para o login.
+        if (resposta.status === 401 && this.token()) {
+          this.sair();
+          this.mensagemErro.set('Sessão expirada. Faça login novamente.');
+          return;
+        }
         this.mensagemErro.set(`${resposta.status} - ${dados.erro}`);
         return;
       }
