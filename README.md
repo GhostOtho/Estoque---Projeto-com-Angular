@@ -9,13 +9,19 @@ Integrantes: Daniel Otho, Matheus Henrique e Raphael Wilkenn
 Requisitos
 Node.js 18 ou superior
 npm
+git instalado
+(linux: sudo apt install git ou Windows: winget install Git.Git)
+git clone https://github.com/GhostOtho/Estoque---Projeto-com-Angular.git 
+
 Como rodar:
+
+
 
 
 1. Backend (porta 3000)
 Abra um gterminal:
 
-cd ~gestao-estoque/backend ou Estoque---Projeto-com-Angular/backend (Depende do nome do seu arquivo)
+cd ~gestao-estoque/backend ou Estoque---Projeto-com-Angular/backend (Se clonar do repositório)
 npm install
 npm ng serve
 
@@ -23,7 +29,7 @@ npm ng serve
 
 Em outro terminal:
 
-cd gestao-estoque ou Estoque---Projeto-com-Angular (Depende do nome do seu arquivo)
+cd gestao-estoque ou Estoque---Projeto-com-Angular (Se clonar do repositório)
 npm install
 npm start
 
