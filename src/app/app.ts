@@ -103,7 +103,9 @@ export class Produto {
     return this.preco * this.quantidade;
   }
 }
+
 // lê o token salvo no navegador (se existir).
+
 function lerTokenSalvo(): string {
   try {
     return localStorage.getItem('token') ?? '';
@@ -164,7 +166,9 @@ export class App {
         localStorage.removeItem('token');
       }
     } catch {
+
       // se o navegador bloquear o localStorage, o token fica só na memória
+
     }
   }
 
@@ -200,6 +204,7 @@ export class App {
   }
 
   // demonstração do 401. Tenta listar produtos SEM enviar token.
+
   async testarSemToken() {
     this.mensagemErro.set('');
 
@@ -223,7 +228,9 @@ export class App {
       const dados = await resposta.json();
 
       if (!resposta.ok) {
-        // NOVO: token expirado ou inválido volta para o login.
+        
+        // token expirado ou inválido volta para o login.
+
         if (resposta.status === 401 && this.token()) {
           this.sair();
           this.mensagemErro.set('Sessão expirada. Faça login novamente.');

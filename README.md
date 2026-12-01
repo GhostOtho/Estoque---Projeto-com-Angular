@@ -9,27 +9,27 @@ Integrantes: Daniel Otho, Matheus Henrique e Raphael Wilkenn
 Requisitos
 Node.js 18 ou superior
 npm
-Como rodar
-1. Backend (porta 3000)
-bash
-cd backend
-npm install
-npm start
+Como rodar:
 
-Deve aparecer: Servidor rodando em http://localhost:3000
+
+1. Backend (porta 3000)
+Abra um gterminal:
+
+cd ~gestao-estoque/backend ou Estoque---Projeto-com-Angular/backend (Depende do nome do seu arquivo)
+npm install
+npm ng serve
 
 2. Frontend (porta 4200)
 
 Em outro terminal:
 
-bash
-cd frontend
+cd gestao-estoque ou Estoque---Projeto-com-Angular (Depende do nome do seu arquivo)
 npm install
 npm start
 
-Abra http://localhost:4200
+Abra no navegador: http://localhost:4200
 
-Login de teste
+(Login de teste)
 Usuário	Senha
 admin	123
 Rotas da API
@@ -42,39 +42,33 @@ DELETE	/produtos/:id	Remove produto	Sim
 
 Sem token (ou com token inválido), as rotas de /produtos respondem 401.
 
-Como funciona o token
-O frontend envia usuário e senha em POST /login.
-O servidor confere a senha (guardada como hash com bcrypt) e devolve um token JWT válido por 1 hora.
-O frontend guarda o token em um signal e no localStorage.
-Em cada pedido, envia o header Authorization: Bearer <token>.
-O middleware autenticarToken confere o token. Se faltar ou for inválido, responde 401.
-Classe Produto
-
+Export Classe Produto
 Propriedades: id, nome, preco, categoria, fornecedor, quantidade. Tem construtor, getters, setters com validação e o método faturamento() (preço x quantidade).
 
-Testes
+Testes:
 
-Backend (integração da API):
+Backend:
 
-bash
-cd backend
+Abra um terminal:
+cd ~gestao-estoque/backend/teste
 npm test
 
-Frontend (unitários da classe Produto e do componente):
+Frontend:
 
-bash
-cd frontend
+Abra um outro terminal ou encerre o anterior:
+
+cd gestao-estoque
 npm test
 Testar o 401 com curl
 bash
 curl -i http://localhost:3000/produtos
 
-Resposta esperada: 401 com {"erro":"Token obrigatório."}
+Resposta: 401 com {"erro":"Token obrigatório."}
 
-Observações
-Os dados ficam em memória. Ao reiniciar o servidor, voltam ao estado inicial.
-Testado nos navegadores: (preencher: Chrome, Firefox, Edge).
+Os dados ficam em memória (signal) e em localhost, no site.
+Testado nos navegadores: Chrome, Firefox, Edge.
 O que melhoraríamos
 Usar banco de dados.
-Criar rotas no Angular (/login e /produtos) com guard.
-Guardar o token em cookie HttpOnly.
+Colocar gráficos.
+verificações de delete.
+estilizariamos mais nossa página.
